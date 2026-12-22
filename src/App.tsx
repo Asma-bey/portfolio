@@ -1,0 +1,109 @@
+import { useEffect, useState } from 'react'
+import { projects, skills, path, Project } from './content'
+
+const GITHUB = 'https://github.com/Asma-bey'
+
+// Routage par « # » : fonctionne sur GitHub Pages sans configuration serveur.
+function useRoute() {
+  const [hash, setHash] = useState(location.hash)
+  useEffect(() => {
+    const update = () => { setHash(location.hash); window.scrollTo(0, 0) }
+    addEventListener('hashchange', update)
+    return () => removeEventListener('hashchange', update)
+  }, [])
+  return hash.replace(/^#\/?/, '')
+}
+
+function ProjectList() {
+  return <>{projects.map(p => (
+    <article className="row" key={p.slug}>
+      <div>
+        <h3>{p.question}</h3>
+        <p className="name">{p.name}</p>
+        <p className="soft">{p.tech}</p>
+        <a href={`#/projets/${p.slug}`} aria-label={`Voir le projet : ${p.name}`}>Voir le projet</a>
+      </div>
+      {p.note && <aside>{p.note}</aside>}
+    </article>
+  ))}</>
+}
+
+function About() {
+  return (
+    <div className="columns">
+      <section><h3>Auprès des jeunes</h3><p>Je suis vice-présidente de l’ACJE, où je participe à la coordination d’activités culturelles et éducatives.</p></section>
+      <section><h3>D’un lieu à l’autre</h3><p>Mes études m’ont menée à Béjaïa, à Augustana aux États-Unis le temps d’un semestre d’échange, puis à Cergy.</p></section>
+      <section><h3>Ce qui m’intrigue</h3><p>L’accessibilité, la conception d’applications et la place de la technologie dans le quotidien.</p></section>
+    </div>
+  )
+}
+
+function AboutPage() {
+  return <>
+    <h1>À propos</h1>
+    {/* BROUILLON : à réécrire avec tes propres mots */}
+    <p className="lead">Je prépare une licence d’informatique et j’aime les projets qui ont une raison d’exister : comprendre un besoin, puis choisir comment y répondre.</p>
+    <h2>Parcours</h2>
+    <dl>{path.map(([when, what]) => <div className="pair" key={when}><dt>{when}</dt><dd>{what}</dd></div>)}</dl>
+    <h2>Compétences</h2>
+    <p className="soft">Technologies que j’ai étudiées ou utilisées dans des projets. Mon niveau varie d’une technologie à l’autre.</p>
+    <dl>{skills.map(([cat, list]) => <div className="pair" key={cat}><dt>{cat}</dt><dd>{list}</dd></div>)}</dl>
+    <h2>Au-delà des projets</h2>
+    <About />
+  </>
+}
+
+function Home() {
+  return <>
+    <header className="intro">
+      <div>
+        <h1>Je suis Asma, étudiante en informatique à Cergy. J’aime concevoir des applications et comprendre les besoins des gens.</h1>
+        <p className="soft">J’aime aussi découvrir si une idée tient dans la vraie vie.</p>
+      </div>
+      {/* Remplacer par : <img src="./photo.jpg" alt="…" /> (fichier dans public/) */}
+      <div className="photo">Ma photo</div>
+    </header>
+    <h2>Projets</h2>
+    <ProjectList />
+    <h2>Au-delà des projets</h2>
+    <About />
+  </>
+}
+
+function ProjectPage({ p }: { p: Project }) {
+  return <article className="page">
+    <h1>{p.question}</h1>
+    <p className="name">{p.name}</p>
+    <p className="soft">{p.tech}</p>
+    <h2>Le projet</h2><p>{p.summary}</p>
+    {p.role && <><h2>Ma part</h2><p>{p.role}</p></>}
+    {p.limits && <><h2>Ses limites</h2><p>{p.limits}</p></>}
+    {p.repo && <p><a href={p.repo}>Voir le code sur GitHub</a></p>}
+  </article>
+}
+
+export default function App() {
+  const route = useRoute()
+  const project = projects.find(p => route === `projets/${p.slug}`)
+  let title = 'Accueil'
+  let view = <Home />
+  if (project) { title = project.name; view = <ProjectPage p={project} /> }
+  else if (route === 'projets') { title = 'Projets'; view = <><h1>Projets</h1><ProjectList /></> }
+  else if (route === 'a-propos') { title = 'À propos'; view = <AboutPage /> }
+  else if (route === 'contact') {
+    title = 'Contact'
+    view = <><h1>Contact</h1><p>Retrouvez mon travail sur <a href={GITHUB}>GitHub</a>.</p></>
+  }
+  useEffect(() => { document.title = `${title} | Asma Bachir Bey` }, [title])
+
+  return (
+    <div className="wrap">
+      <nav aria-label="Navigation principale">
+        <a className="brand" href="#/">Asma Bachir Bey</a>
+        <div>{[['', 'Accueil'], ['projets', 'Projets'], ['a-propos', 'À propos'], ['contact', 'Contact']].map(([to, label]) =>
+          <a key={to} href={`#/${to}`} aria-current={route === to ? 'page' : undefined}>{label}</a>)}</div>
+      </nav>
+      <main>{view}</main>
+    </div>
+  )
+}
