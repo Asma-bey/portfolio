@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { projects, skills, path, Project } from "./content";
+import { projects, skills, path, explorations, Project } from "./content";
 
 const GITHUB = "https://github.com/Asma-bey";
 const LINKEDIN = "https://www.linkedin.com/in/asmabachirbey/";
@@ -161,6 +161,30 @@ function ProjectPage({ p }: { p: Project }) {
   );
 }
 
+function Explorations() {
+  return (
+    <>
+      <h2>Lectures et petites explorations</h2>
+      <dl>
+        {explorations.map((e) => (
+          <div className="pair" key={e.name}>
+            <dt>{e.name}</dt>
+            <dd>
+              {e.text}
+              {e.repo && (
+                <>
+                  {" "}
+                  <a href={e.repo}>Voir le code</a>
+                </>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </>
+  );
+}
+
 export default function App() {
   const route = useRoute();
   const project = projects.find((p) => route === `projets/${p.slug}`);
@@ -175,6 +199,7 @@ export default function App() {
       <>
         <h1>Projets</h1>
         <ProjectList />
+        <Explorations />
       </>
     );
   } else if (route === "a-propos") {
