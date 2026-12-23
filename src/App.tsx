@@ -1,5 +1,13 @@
-import { useEffect, useState } from "react";
-import { projects, skills, path, explorations, Project } from "./content";
+import { useEffect, useRef, useState } from "react";
+import {
+  projects,
+  skills,
+  path,
+  explorations,
+  honors,
+  Project,
+  Image,
+} from "./content";
 
 const GITHUB = "https://github.com/Asma-bey";
 const LINKEDIN = "https://www.linkedin.com/in/asmabachirbey/";
@@ -89,6 +97,29 @@ function AboutPage() {
           </div>
         ))}
       </dl>
+      <h2>Distinctions et programmes</h2>
+      <dl>
+        {honors.map((h) => (
+          <div className="pair" key={h.title}>
+            <dt>
+              {h.title}
+              <br />
+              <span className="soft">{h.when}</span>
+            </dt>
+            <dd>
+              <span className="soft">{h.where}</span>
+              <br />
+              {h.text}
+              {h.url && (
+                <>
+                  {" "}
+                  <a href={h.url}>{h.link}</a>
+                </>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
       <h2>Compétences</h2>
       <p className="soft">
         Technologies que j’ai étudiées ou utilisées dans des projets. Mon niveau
@@ -131,6 +162,77 @@ function Home() {
     </>
   );
 }
+function Gallery({ slug, images }: { slug: string; images: Image[] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState({ i: 0, end: false });
+  const update = () => {
+    const el = ref.current;
+    if (!el) return;
+    const kids = Array.from(el.children) as HTMLElement[];
+    let best = 0,
+      gap = Infinity;
+    kids.forEach((k, n) => {
+      const d = Math.abs(k.offsetLeft - el.scrollLeft);
+      if (d < gap) {
+        gap = d;
+        best = n;
+      }
+    });
+    setPos({
+      i: best,
+      end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 2,
+    });
+  };
+  useEffect(update, []);
+  const go = (dir: number) => {
+    const el = ref.current;
+    if (!el) return;
+    const kids = Array.from(el.children) as HTMLElement[];
+    const next = Math.min(Math.max(pos.i + dir, 0), kids.length - 1);
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollTo({
+      left: kids[next].offsetLeft,
+      behavior: calm ? "auto" : "smooth",
+    });
+  };
+  return (
+    <section className="gallery" aria-label="Captures d’écran">
+      <div className="shots" ref={ref} tabIndex={0} onScroll={update}>
+        {images.map((i) => (
+          <figure key={i.file}>
+            <img
+              src={`${import.meta.env.BASE_URL}images/${slug}/${i.file}`}
+              alt={i.alt}
+              loading="lazy"
+            />
+            {i.caption && <figcaption>{i.caption}</figcaption>}
+          </figure>
+        ))}
+      </div>
+      <div className="shot-nav">
+        <span aria-live="polite">
+          {pos.end ? images.length : pos.i + 1} / {images.length}
+        </span>
+        <div>
+          <button
+            onClick={() => go(-1)}
+            disabled={pos.i === 0}
+            aria-label="Capture précédente"
+          >
+            ←
+          </button>
+          <button
+            onClick={() => go(1)}
+            disabled={pos.end}
+            aria-label="Capture suivante"
+          >
+            →
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function ProjectPage({ p }: { p: Project }) {
   return (
@@ -140,6 +242,7 @@ function ProjectPage({ p }: { p: Project }) {
       <p className="soft">{p.tech}</p>
       <h2>Le projet</h2>
       <p>{p.summary}</p>
+      {p.images && <Gallery slug={p.slug} images={p.images} />}
       {p.role && (
         <>
           <h2>Ma part</h2>
@@ -152,6 +255,11 @@ function ProjectPage({ p }: { p: Project }) {
           <p>{p.limits}</p>
         </>
       )}
+      {p.links?.map((l) => (
+        <p key={l.url}>
+          <a href={l.url}>{l.label}</a>
+        </p>
+      ))}
       {p.repo && (
         <p>
           <a href={p.repo}>Voir le code sur GitHub</a>

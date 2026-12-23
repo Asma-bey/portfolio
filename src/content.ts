@@ -1,4 +1,5 @@
 // Tous les textes des projets sont ici. Ajouter un projet = ajouter un bloc.
+export type Image = { file: string; alt: string; caption?: string };
 export type Project = {
   slug: string;
   question: string;
@@ -9,6 +10,8 @@ export type Project = {
   limits?: string;
   note?: string;
   repo?: string;
+  images?: Image[];
+  links?: { label: string; url: string }[];
 };
 
 export const projects: Project[] = [
@@ -22,6 +25,36 @@ export const projects: Project[] = [
     role: "Je me suis occupée du client Python, de la connexion à la base de données et de l’administration du SGBD, dont le script SQL. J’ai aussi défini le dictionnaire de données et les différents rôles de l’application, conçu l’application web en PHP et participé à la rédaction du rapport.",
     limits:
       "C’est un projet universitaire : les données sont fictives et le système n’est relié à aucun service d’urgence réel.",
+    images: [
+      {
+        file: "web_02_regul_dashboard.jpg",
+        alt: "Tableau de bord du régulateur : compteurs, puis liste des urgences avec niveau, type, lieu, statut et ambulance.",
+        caption: "Le régulateur voit toutes les urgences d’un coup d’œil.",
+      },
+      {
+        file: "web_03_regul_nouvelle_urgence.jpg",
+        alt: "Formulaire de création d’une urgence : adresse, niveau de 1 à 5, type, patient connu et description.",
+        caption: "La création d’une urgence.",
+      },
+      {
+        file: "web_05_hopital_patients.jpg",
+        alt: "Page du personnel hospitalier : patients attendus avec leurs dernières constantes, et lits disponibles par service.",
+        caption:
+          "L’hôpital voit le patient attendu et ses constantes. Les données sont fictives.",
+      },
+    ],
+    links: [
+      {
+        label:
+          "Vidéo de démonstration : le serveur Java et le client Python (partie réseau)",
+        url: "https://drive.google.com/file/d/1VYoEHkUUbv96nXXzObeBfDYrw3HqWEQV/view?usp=sharing",
+      },
+      {
+        label:
+          "Vidéo de démonstration : la base de données et l’application PHP",
+        url: "https://drive.google.com/file/d/1ZQftEMJfC8CHrteQE3ByQyZb3ErFA8nL/view?usp=sharing",
+      },
+    ],
   },
   {
     slug: "glucohealth",
@@ -35,6 +68,48 @@ export const projects: Project[] = [
     limits:
       "C’est un prototype étudiant, pas un produit médical. Le capteur est simulé et l’API ne vérifie pas encore l’identité de la personne qui demande des données.",
     repo: "https://github.com/Asma-bey/gluco_health",
+    images: [
+      {
+        file: "patient_02_home.jpg",
+        alt: "Écran d’accueil du patient : glycémie actuelle, tendance du jour et accès aux mesures.",
+        caption: "L’accueil du patient.",
+      },
+      {
+        file: "patient_06_messaging.jpg",
+        alt: "Conversation fictive entre un patient et son médecin dans l’application.",
+        caption: "La messagerie. La conversation est fictive.",
+      },
+      {
+        file: "patient_07_glucoassist.jpg",
+        alt: "Assistant éducatif GlucoAssist : dernière mesure du patient et questions fréquentes.",
+        caption: "L’assistant éducatif.",
+      },
+      {
+        file: "patient_04b_profile.jpg",
+        alt: "Profil du patient : informations personnelles et médicales.",
+        caption: "Le profil du patient.",
+      },
+      {
+        file: "patient_04_profile_code_liaison.jpg",
+        alt: "Bas du profil patient : code de liaison avec un médecin et formulaire de sécurité.",
+        caption: "Le code de liaison du patient.",
+      },
+      {
+        file: "medecin_02_patients_list.png",
+        alt: "Espace médecin : registre de ses trois patients avec glycémie, statut et adhérence.",
+        caption: "La liste des patients, côté médecin.",
+      },
+      {
+        file: "medecin_04_link_patient.png",
+        alt: "Espace médecin : fenêtre pour lier un nouveau patient grâce à son code.",
+        caption: "La liaison d’un patient, côté médecin.",
+      },
+      {
+        file: "medecin_05_unlink_patient.png",
+        alt: "Espace médecin : confirmation avant de délier un patient.",
+        caption: "La suppression de la liaison.",
+      },
+    ],
   },
   {
     slug: "accessibilite",
@@ -56,6 +131,12 @@ export const projects: Project[] = [
       "Application Android réalisée à deux : carte du campus, lieux enregistrés et suivi de trajet.",
     role: "Je me suis occupée du design et j’ai beaucoup contribué à la réflexion sur l’idée.",
     repo: "https://github.com/Asma-bey/campus-Explorer",
+    links: [
+      {
+        label: "Voir la démo : vidéo et application Android",
+        url: "https://o-campus-explorer.netlify.app/",
+      },
+    ],
   },
 ];
 
@@ -109,5 +190,29 @@ export const explorations = [
     name: "Exercices CodeAlpha",
     text: "Suivi d’objets avec YOLOv8 (l’algorithme SORT utilisé n’est pas de moi) et un petit chatbot de FAQ.",
     repo: "https://github.com/Asma-bey/codealpha_tasks",
+  },
+];
+
+export const honors = [
+  {
+    title: "Global UGRAD",
+    when: "2024–2025",
+    where: "Programme du Département d’État américain, géré par World Learning",
+    text: "Un semestre d’échange à Augustana University, aux États-Unis, où j’ai figuré au Dean’s List. Mon portrait est publié parmi les biographies des anciens du programme.",
+    url: "https://www.globalugradalumniconnectionsaf2026.org/alumni-biographies/algeria",
+    link: "Voir mon portrait",
+  },
+  {
+    title: "Tatawwar : première place et ambassadrice",
+    when: "2021",
+    where: "HSBC et Potential.com",
+    text: "Un programme en ligne et en présentiel pour des élèves de 15 à 18 ans, où l’on imagine des solutions d’innovation sociale et où l’on construit des prototypes. J’ai remporté la première place de l’édition 2021 et j’ai été ambassadrice du programme.",
+  },
+  {
+    title: "Algerian Youth Leadership Program (AYLP)",
+    when: "2021",
+    where:
+      "Financé par le Département d’État américain, coordonné par le Northern Nevada International Center",
+    text: "Un programme d’échange pour des jeunes Algériens et Américains de 15 à 17 ans, centré sur l’éducation civique, le leadership, le respect de la diversité et l’engagement dans sa communauté. J’ai participé à l’édition 2021.",
   },
 ];
