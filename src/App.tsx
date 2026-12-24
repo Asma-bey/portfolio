@@ -67,8 +67,9 @@ function About() {
       <section>
         <h3>D’un lieu à l’autre</h3>
         <p>
-          Mes études m’ont menée à Béjaïa, à Augustana aux États-Unis le temps
-          d’un semestre d’échange, puis à Cergy.
+          Mes études m’ont menée de Béjaïa à Augustana, aux États-Unis, où j’ai
+          passé un semestre d’échange, puis à Cergy, où je poursuis aujourd’hui
+          mon parcours en informatique.
         </p>
       </section>
       <section>
@@ -156,8 +157,8 @@ function Home() {
         <div>
           <h1>
             Je suis Asma, étudiante en informatique à Cergy. Je m'intéresse à la
-            conception de logiciels utiles, au développement d'applications et à
-            la qualité des solutions numériques.
+            conception de logiciels, au développement d'applications et à la
+            qualité des solutions numériques.
           </h1>
           <p className="soft">
             J'aime comprendre les besoins, concevoir des fonctionnalités et

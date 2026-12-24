@@ -152,7 +152,10 @@ export const skills: [string, string][] = [
     "PostgreSQL, MySQL, SQLite, JDBC, PDO, API REST et JSON, HTML et CSS",
   ],
   ["Réseau et systèmes", "Programmation TCP"],
-  ["Outils", "Git, GitHub, NetBeans"],
+  [
+    "Outils",
+    "Visual Studio Code, NetBeans, Code::Blocks, Android Studio, Figma, Git, GitHub, phpMyAdmin, WAMP",
+  ],
 ];
 
 // Parcours : uniquement des faits issus du CV.
