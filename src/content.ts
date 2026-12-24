@@ -191,7 +191,7 @@ export const explorations = [
   },
   {
     name: "Exercices CodeAlpha",
-    text: "Suivi d’objets avec YOLOv8 (l’algorithme SORT utilisé n’est pas de moi) et un petit chatbot de FAQ.",
+    text: "Suivi d’objets avec YOLOv8 et un petit chatbot de FAQ.",
     repo: "https://github.com/Asma-bey/codealpha_tasks",
   },
 ];
