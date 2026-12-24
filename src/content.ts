@@ -207,6 +207,8 @@ export const honors = [
     when: "2021",
     where: "HSBC et Potential.com",
     text: "Un programme en ligne et en présentiel pour des élèves de 15 à 18 ans, où l’on imagine des solutions d’innovation sociale et où l’on construit des prototypes. J’ai remporté la première place de l’édition 2021 et j’ai été ambassadrice du programme.",
+    url: "https://0e190a550a8c4c8c4b93-fcd009c875a5577fd4fe2f5b7e3bf4eb.ssl.cf2.rackcdn.com/EINPresswire-538092377-3-youth-winners-announced-during-tatawwar-online-awards-ceremony-taking-home-cash-and-support-2.pdf?utm_source=chatgpt.com",
+    link: "Lire l'article sur l'annonce des lauréats",
   },
   {
     title: "Algerian Youth Leadership Program (AYLP)",

@@ -86,17 +86,17 @@ function AboutPage() {
   return (
     <>
       <h1>À propos</h1>
-      {/* BROUILLON : à réécrire avec tes propres mots */}
+
       <p className="lead">
-        Actuellement étudiante en licence d'informatique, je développe mes
-        compétences en programmation et en conception de solutions numériques.
-        Ce qui m'intéresse particulièrement, c'est le chemin qui mène d'une idée
-        à une application concrète : comprendre un besoin, analyser les
-        contraintes, réfléchir à une approche et construire une solution
-        adaptée. Je souhaite approfondir mes connaissances en développement
-        logiciel, travailler sur des projets stimulants et continuer à
-        développer ma capacité à concevoir des applications qui ont une réelle
-        utilité.
+        Actuellement étudiante en L3 informatique à CY Cergy Paris Université,
+        avec une mineure en informatique mobile, je développe mes compétences en
+        programmation et en conception de solutions numériques. Ce qui
+        m'intéresse particulièrement, c'est de transformer un besoin concret en
+        une solution fonctionnelle : comprendre les attentes, analyser les
+        contraintes, développer une approche et évaluer le résultat. Je souhaite
+        approfondir mes compétences en développement logiciel et explorer
+        davantage les domaines de la qualité logicielle et de l'évaluation des
+        outils intégrant l'intelligence artificielle.
       </p>
       <h2>Parcours</h2>
       <dl>
@@ -155,13 +155,16 @@ function Home() {
       <header className="intro">
         <div>
           <h1>
-            Je suis Asma, étudiante en informatique à Cergy. J'aime comprendre
-            les besoins, explorer des idées et concevoir des solutions
-            numériques.
+            Je suis Asma, étudiante en informatique à Cergy. Je m'intéresse à la
+            conception de logiciels utiles, au développement d'applications et à
+            la qualité des solutions numériques.
           </h1>
           <p className="soft">
-            Je m'intéresse autant à la réflexion derrière une idée qu'à sa
-            réalisation concrète.
+            J'aime comprendre les besoins, concevoir des fonctionnalités et
+            réfléchir à la manière dont la technologie peut apporter des
+            réponses concrètes. Actuellement à la recherche d'un stage ou d'une
+            alternance, je souhaite rejoindre une équipe et contribuer à des
+            projets qui ont un impact réel.
           </p>
         </div>
         <div className="photo">
@@ -334,8 +337,11 @@ export default function App() {
       <>
         <h1>Contact</h1>
         <p className="lead">
-          Je cherche un stage en développement. Écrivez-moi, je répondrai avec
-          plaisir.
+          Je suis actuellement à la recherche d'un stage ou d'une alternance en
+          informatique. Je suis particulièrement intéressée par le développement
+          logiciel, le développement d'applications et les domaines liés à la
+          qualité et à l'évaluation des solutions numériques. N'hésitez pas à me
+          contacter pour échanger sur une opportunité ou un projet.
         </p>
         <dl>
           <div className="pair">
