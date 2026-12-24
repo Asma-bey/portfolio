@@ -164,14 +164,12 @@ function Home() {
             réalisation concrète.
           </p>
         </div>
-        {
+        <div className="photo">
           <img
             src={`${import.meta.env.BASE_URL}abstract.jpg`}
-            alt="Asma Bachir Bey"
-            className="portrait"
+            alt="Portrait d'Asma"
           />
-        }
-        <div className="photo">Ma photo</div>
+        </div>
       </header>
       <h2>Projets</h2>
       <ProjectList />
