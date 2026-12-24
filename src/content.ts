@@ -64,9 +64,9 @@ export const projects: Project[] = [
     tech: "Flutter · Dart · PHP · MySQL",
     summary:
       "Prototype réalisé à trois à l’université de Béjaïa : suivi des mesures, liaison patient-médecin et messagerie.",
-    role: "J’ai travaillé sur la navigation, la liaison patient-médecin et l’écran de discussion, et j’ai ajouté le backend au dépôt.",
+    role: "J’ai travaillé sur la navigation, la liaison patient-médecin et l’écran de discussion, et le backend.",
     limits:
-      "C’est un prototype étudiant, pas un produit médical. Le capteur est simulé et l’API ne vérifie pas encore l’identité de la personne qui demande des données.",
+      "C’est un prototype étudiant, pas un produit médical. Le capteur est simulé.",
     repo: "https://github.com/Asma-bey/gluco_health",
     images: [
       {
@@ -129,7 +129,7 @@ export const projects: Project[] = [
     tech: "Java · Android · SQLite · Leaflet",
     summary:
       "Application Android réalisée à deux : carte du campus, lieux enregistrés et suivi de trajet.",
-    role: "Je me suis occupée du design et j’ai beaucoup contribué à la réflexion sur l’idée.",
+    role: "Conception, choix techniques et cadrage de l’idée ; revue et adaptation du suivi de trajet (permissions Android et intégration).",
     repo: "https://github.com/Asma-bey/campus-Explorer",
     links: [
       {
