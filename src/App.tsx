@@ -164,7 +164,13 @@ function Home() {
             réalisation concrète.
           </p>
         </div>
-        {/* Remplacer par : <img src="./photo.jpg" alt="…" /> (fichier dans public/) */}
+        {
+          <img
+            src={`${import.meta.env.BASE_URL}abstract.jpg`}
+            alt="Asma Bachir Bey"
+            className="portrait"
+          />
+        }
         <div className="photo">Ma photo</div>
       </header>
       <h2>Projets</h2>
