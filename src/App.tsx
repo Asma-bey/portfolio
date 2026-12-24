@@ -56,8 +56,12 @@ function About() {
       <section>
         <h3>Auprès des jeunes</h3>
         <p>
-          Je suis vice-présidente de l’ACJE, où je participe à la coordination
-          d’activités culturelles et éducatives.
+          Je suis vice-présidente de l’
+          <a href="https://www.facebook.com/profile.php?id=100068591929490">
+            ACJE
+          </a>
+          , où je participe à la coordination d’activités culturelles et
+          éducatives.
         </p>
       </section>
       <section>
@@ -84,9 +88,15 @@ function AboutPage() {
       <h1>À propos</h1>
       {/* BROUILLON : à réécrire avec tes propres mots */}
       <p className="lead">
-        Je prépare une licence d’informatique et j’aime les projets qui ont une
-        raison d’exister : comprendre un besoin, puis choisir comment y
-        répondre.
+        Actuellement étudiante en licence d'informatique, je développe mes
+        compétences en programmation et en conception de solutions numériques.
+        Ce qui m'intéresse particulièrement, c'est le chemin qui mène d'une idée
+        à une application concrète : comprendre un besoin, analyser les
+        contraintes, réfléchir à une approche et construire une solution
+        adaptée. Je souhaite approfondir mes connaissances en développement
+        logiciel, travailler sur des projets stimulants et continuer à
+        développer ma capacité à concevoir des applications qui ont une réelle
+        utilité.
       </p>
       <h2>Parcours</h2>
       <dl>
@@ -145,11 +155,13 @@ function Home() {
       <header className="intro">
         <div>
           <h1>
-            Je suis Asma, étudiante en informatique à Cergy. J’aime concevoir
-            des applications et comprendre les besoins des gens.
+            Je suis Asma, étudiante en informatique à Cergy. J'aime comprendre
+            les besoins, explorer des idées et concevoir des solutions
+            numériques.
           </h1>
           <p className="soft">
-            J’aime aussi découvrir si une idée tient dans la vraie vie.
+            Je m'intéresse autant à la réflexion derrière une idée qu'à sa
+            réalisation concrète.
           </p>
         </div>
         {/* Remplacer par : <img src="./photo.jpg" alt="…" /> (fichier dans public/) */}
