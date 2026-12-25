@@ -228,3 +228,10 @@ figcaption {
   object-fit: cover;
   display: block;
 }
+
+/* Bouton de langue : discret, séparé du menu */
+nav a.lang {
+  color: var(--soft);
+  border-left: 1px solid var(--line);
+  padding-left: 20px;
+}

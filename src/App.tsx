@@ -1,20 +1,43 @@
 import { useEffect, useRef, useState } from "react";
-import {
-  projects,
-  skills,
-  path,
-  explorations,
-  honors,
-  Project,
-  Image,
-} from "./content";
+import { content } from "./content";
+import type { Content, Image, Lang, Project } from "./types";
 
 const GITHUB = "https://github.com/Asma-bey";
 const LINKEDIN = "https://www.linkedin.com/in/asmabachirbey/";
 const EMAIL = "asma.bachirb@gmail.com";
+const ACJE = "https://www.facebook.com/profile.php?id=100068591929490";
 
-// Routage par « # » : fonctionne sur GitHub Pages sans configuration serveur.
-function useRoute() {
+// ---------------------------------------------------------------------------
+// Routage par « # » (fonctionne sur GitHub Pages sans configuration serveur).
+// Français : #/projets/glucohealth      English : #/en/projects/glucohealth
+// ---------------------------------------------------------------------------
+type Page = "home" | "projects" | "about" | "contact";
+type Route = { lang: Lang; page: Page; slug?: string };
+
+const SEGMENT: Record<Lang, Record<Exclude<Page, "home">, string>> = {
+  fr: { projects: "projets", about: "a-propos", contact: "contact" },
+  en: { projects: "projects", about: "about", contact: "contact" },
+};
+
+function parse(hash: string): Route {
+  const parts = hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+  let lang: Lang = "fr";
+  if (parts[0] === "en") {
+    lang = "en";
+    parts.shift();
+  }
+  const pages = Object.keys(SEGMENT[lang]) as Exclude<Page, "home">[];
+  const page = pages.find((p) => SEGMENT[lang][p] === parts[0]) ?? "home";
+  return { lang, page, slug: page === "projects" ? parts[1] : undefined };
+}
+
+function href(lang: Lang, page: Page, slug?: string) {
+  const prefix = lang === "en" ? "en/" : "";
+  if (page === "home") return `#/${prefix}`;
+  return `#/${prefix}${SEGMENT[lang][page]}${slug ? `/${slug}` : ""}`;
+}
+
+function useRoute(): Route {
   const [hash, setHash] = useState(location.hash);
   useEffect(() => {
     const update = () => {
@@ -24,23 +47,26 @@ function useRoute() {
     addEventListener("hashchange", update);
     return () => removeEventListener("hashchange", update);
   }, []);
-  return hash.replace(/^#\/?/, "");
+  return parse(hash);
 }
 
-function ProjectList() {
+// ---------------------------------------------------------------------------
+type Props = { t: Content; lang: Lang };
+
+function ProjectList({ t, lang }: Props) {
   return (
     <>
-      {projects.map((p) => (
+      {t.projects.map((p) => (
         <article className="row" key={p.slug}>
           <div>
             <h3>{p.question}</h3>
             <p className="name">{p.name}</p>
             <p className="soft">{p.tech}</p>
             <a
-              href={`#/projets/${p.slug}`}
-              aria-label={`Voir le projet : ${p.name}`}
+              href={href(lang, "projects", p.slug)}
+              aria-label={t.ui.viewProjectAria.replace("{name}", p.name)}
             >
-              Voir le projet
+              {t.ui.viewProject}
             </a>
           </div>
           {p.note && <aside>{p.note}</aside>}
@@ -50,67 +76,45 @@ function ProjectList() {
   );
 }
 
-function About() {
+function About({ t }: { t: Content }) {
+  const [first, ...rest] = t.ui.beyond;
   return (
     <div className="columns">
       <section>
-        <h3>Auprès des jeunes</h3>
+        <h3>{first.title}</h3>
         <p>
-          Je suis vice-présidente de l’
-          <a href="https://www.facebook.com/profile.php?id=100068591929490">
-            ACJE
-          </a>
-          , où je participe à la coordination d’activités culturelles et
-          éducatives.
+          {t.ui.acjeBefore}
+          <a href={ACJE}>ACJE</a>
+          {t.ui.acjeAfter}
         </p>
       </section>
-      <section>
-        <h3>D’un lieu à l’autre</h3>
-        <p>
-          Mes études m’ont menée de Béjaïa à Augustana, aux États-Unis, où j’ai
-          passé un semestre d’échange, puis à Cergy, où je poursuis aujourd’hui
-          mon parcours en informatique.
-        </p>
-      </section>
-      <section>
-        <h3>Ce qui m’intrigue</h3>
-        <p>
-          L’accessibilité, la conception d’applications et la place de la
-          technologie dans le quotidien.
-        </p>
-      </section>
+      {rest.map((b) => (
+        <section key={b.title}>
+          <h3>{b.title}</h3>
+          <p>{b.text}</p>
+        </section>
+      ))}
     </div>
   );
 }
 
-function AboutPage() {
+function AboutPage({ t }: { t: Content }) {
   return (
     <>
-      <h1>À propos</h1>
-
-      <p className="lead">
-        Actuellement étudiante en L3 informatique à CY Cergy Paris Université,
-        avec une mineure en informatique mobile, je développe mes compétences en
-        programmation et en conception de solutions numériques. Ce qui
-        m'intéresse particulièrement, c'est de transformer un besoin concret en
-        une solution fonctionnelle : comprendre les attentes, analyser les
-        contraintes, développer une approche et évaluer le résultat. Je souhaite
-        approfondir mes compétences en développement logiciel et explorer
-        davantage les domaines de la qualité logicielle et de l'évaluation des
-        outils intégrant l'intelligence artificielle.
-      </p>
-      <h2>Parcours</h2>
+      <h1>{t.ui.aboutH}</h1>
+      <p className="lead">{t.ui.aboutLead}</p>
+      <h2>{t.ui.pathH}</h2>
       <dl>
-        {path.map(([when, what]) => (
+        {t.path.map(([when, what]) => (
           <div className="pair" key={when}>
             <dt>{when}</dt>
             <dd>{what}</dd>
           </div>
         ))}
       </dl>
-      <h2>Distinctions et programmes</h2>
+      <h2>{t.ui.honorsH}</h2>
       <dl>
-        {honors.map((h) => (
+        {t.honors.map((h) => (
           <div className="pair" key={h.title}>
             <dt>
               {h.title}
@@ -131,58 +135,52 @@ function AboutPage() {
           </div>
         ))}
       </dl>
-      <h2>Compétences</h2>
-      <p className="soft">
-        Technologies que j’ai étudiées ou utilisées dans des projets. Mon niveau
-        varie d’une technologie à l’autre.
-      </p>
+      <h2>{t.ui.skillsH}</h2>
+      <p className="soft">{t.ui.skillsIntro}</p>
       <dl>
-        {skills.map(([cat, list]) => (
+        {t.skills.map(([cat, list]) => (
           <div className="pair" key={cat}>
             <dt>{cat}</dt>
             <dd>{list}</dd>
           </div>
         ))}
       </dl>
-      <h2>Au-delà des projets</h2>
-      <About />
+      <h2>{t.ui.beyondH}</h2>
+      <About t={t} />
     </>
   );
 }
 
-function Home() {
+function Home({ t, lang }: Props) {
   return (
     <>
       <header className="intro">
         <div>
-          <h1>
-            Je suis Asma, étudiante en informatique à Cergy. Je m'intéresse à la
-            conception de logiciels, au développement d'applications et à la
-            qualité des solutions numériques.
-          </h1>
-          <p className="soft">
-            J'aime comprendre les besoins, concevoir des fonctionnalités et
-            réfléchir à la manière dont la technologie peut apporter des
-            réponses concrètes. Actuellement à la recherche d'un stage ou d'une
-            alternance, je souhaite rejoindre une équipe et contribuer à des
-            projets qui ont un impact réel.
-          </p>
+          <h1>{t.ui.homeTitle}</h1>
+          <p className="soft">{t.ui.homeIntro}</p>
         </div>
         <div className="photo">
-          <img
-            src={`${import.meta.env.BASE_URL}abstract.jpg`}
-            alt="Portrait d'Asma"
-          />
+          {/* Illustration décorative : alt vide pour les lecteurs d’écran */}
+          <img src={`${import.meta.env.BASE_URL}abstract.jpg`} alt="" />
         </div>
       </header>
-      <h2>Projets</h2>
-      <ProjectList />
-      <h2>Au-delà des projets</h2>
-      <About />
+      <h2>{t.ui.projectsH}</h2>
+      <ProjectList t={t} lang={lang} />
+      <h2>{t.ui.beyondH}</h2>
+      <About t={t} />
     </>
   );
 }
-function Gallery({ slug, images }: { slug: string; images: Image[] }) {
+
+function Gallery({
+  slug,
+  images,
+  t,
+}: {
+  slug: string;
+  images: Image[];
+  t: Content;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState({ i: 0, end: false });
   const update = () => {
@@ -216,7 +214,7 @@ function Gallery({ slug, images }: { slug: string; images: Image[] }) {
     });
   };
   return (
-    <section className="gallery" aria-label="Captures d’écran">
+    <section className="gallery" aria-label={t.ui.galleryLabel}>
       <div className="shots" ref={ref} tabIndex={0} onScroll={update}>
         {images.map((i) => (
           <figure key={i.file}>
@@ -237,14 +235,14 @@ function Gallery({ slug, images }: { slug: string; images: Image[] }) {
           <button
             onClick={() => go(-1)}
             disabled={pos.i === 0}
-            aria-label="Capture précédente"
+            aria-label={t.ui.prevShot}
           >
             ←
           </button>
           <button
             onClick={() => go(1)}
             disabled={pos.end}
-            aria-label="Capture suivante"
+            aria-label={t.ui.nextShot}
           >
             →
           </button>
@@ -254,24 +252,24 @@ function Gallery({ slug, images }: { slug: string; images: Image[] }) {
   );
 }
 
-function ProjectPage({ p }: { p: Project }) {
+function ProjectPage({ p, t }: { p: Project; t: Content }) {
   return (
     <article className="page">
       <h1>{p.question}</h1>
       <p className="name">{p.name}</p>
       <p className="soft">{p.tech}</p>
-      <h2>Le projet</h2>
+      <h2>{t.ui.projectH}</h2>
       <p>{p.summary}</p>
-      {p.images && <Gallery slug={p.slug} images={p.images} />}
+      {p.images && <Gallery slug={p.slug} images={p.images} t={t} />}
       {p.role && (
         <>
-          <h2>Ma part</h2>
+          <h2>{t.ui.roleH}</h2>
           <p>{p.role}</p>
         </>
       )}
       {p.limits && (
         <>
-          <h2>Ses limites</h2>
+          <h2>{t.ui.limitsH}</h2>
           <p>{p.limits}</p>
         </>
       )}
@@ -282,19 +280,19 @@ function ProjectPage({ p }: { p: Project }) {
       ))}
       {p.repo && (
         <p>
-          <a href={p.repo}>Voir le code sur GitHub</a>
+          <a href={p.repo}>{t.ui.viewCodeGithub}</a>
         </p>
       )}
     </article>
   );
 }
 
-function Explorations() {
+function Explorations({ t }: { t: Content }) {
   return (
     <>
-      <h2>Lectures et petites explorations</h2>
+      <h2>{t.ui.explorationsH}</h2>
       <dl>
-        {explorations.map((e) => (
+        {t.explorations.map((e) => (
           <div className="pair" key={e.name}>
             <dt>{e.name}</dt>
             <dd>
@@ -302,7 +300,7 @@ function Explorations() {
               {e.repo && (
                 <>
                   {" "}
-                  <a href={e.repo}>Voir le code</a>
+                  <a href={e.repo}>{t.ui.viewCode}</a>
                 </>
               )}
             </dd>
@@ -313,85 +311,107 @@ function Explorations() {
   );
 }
 
+function ContactPage({ t }: { t: Content }) {
+  return (
+    <>
+      <h1>{t.ui.contactH}</h1>
+      <p className="lead">{t.ui.contactLead}</p>
+      <dl>
+        <div className="pair">
+          <dt>{t.ui.email}</dt>
+          <dd>
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          </dd>
+        </div>
+        <div className="pair">
+          <dt>LinkedIn</dt>
+          <dd>
+            <a href={LINKEDIN}>Asma Bachir Bey</a>
+          </dd>
+        </div>
+        <div className="pair">
+          <dt>GitHub</dt>
+          <dd>
+            <a href={GITHUB}>Asma-bey</a>
+          </dd>
+        </div>
+      </dl>
+    </>
+  );
+}
+
 export default function App() {
   const route = useRoute();
-  const project = projects.find((p) => route === `projets/${p.slug}`);
-  let title = "Accueil";
-  let view = <Home />;
+  const { lang, page, slug } = route;
+  const t = content[lang];
+  const project =
+    page === "projects" && slug
+      ? t.projects.find((p) => p.slug === slug)
+      : undefined;
+
+  let title: string = t.ui.nav.home;
+  let view = <Home t={t} lang={lang} />;
   if (project) {
     title = project.name;
-    view = <ProjectPage p={project} />;
-  } else if (route === "projets") {
-    title = "Projets";
+    view = <ProjectPage p={project} t={t} />;
+  } else if (page === "projects") {
+    title = t.ui.nav.projects;
     view = (
       <>
-        <h1>Projets</h1>
-        <ProjectList />
-        <Explorations />
+        <h1>{t.ui.projectsH}</h1>
+        <ProjectList t={t} lang={lang} />
+        <Explorations t={t} />
       </>
     );
-  } else if (route === "a-propos") {
-    title = "À propos";
-    view = <AboutPage />;
-  } else if (route === "contact") {
-    view = (
-      <>
-        <h1>Contact</h1>
-        <p className="lead">
-          Je suis actuellement à la recherche d'un stage ou d'une alternance en
-          informatique. Je suis particulièrement intéressée par le développement
-          logiciel, le développement d'applications et les domaines liés à la
-          qualité et à l'évaluation des solutions numériques. N'hésitez pas à me
-          contacter pour échanger sur une opportunité ou un projet.
-        </p>
-        <dl>
-          <div className="pair">
-            <dt>E-mail</dt>
-            <dd>
-              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-            </dd>
-          </div>
-          <div className="pair">
-            <dt>LinkedIn</dt>
-            <dd>
-              <a href={LINKEDIN}>Asma Bachir Bey</a>
-            </dd>
-          </div>
-          <div className="pair">
-            <dt>GitHub</dt>
-            <dd>
-              <a href={GITHUB}>Asma-bey</a>
-            </dd>
-          </div>
-        </dl>
-      </>
-    );
+  } else if (page === "about") {
+    title = t.ui.nav.about;
+    view = <AboutPage t={t} />;
+  } else if (page === "contact") {
+    title = t.ui.nav.contact;
+    view = <ContactPage t={t} />;
   }
+
+  // Titre de l’onglet, langue du document et description pour les moteurs de recherche.
   useEffect(() => {
-    document.title = `${title} | Asma Bachir Bey`;
-  }, [title]);
+    document.title = `${title} | ${t.ui.siteTitle}`;
+    document.documentElement.lang = lang;
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", t.ui.metaDescription);
+  }, [title, lang, t]);
+
+  const other: Lang = lang === "fr" ? "en" : "fr";
+  const items: [Page, string][] = [
+    ["home", t.ui.nav.home],
+    ["projects", t.ui.nav.projects],
+    ["about", t.ui.nav.about],
+    ["contact", t.ui.nav.contact],
+  ];
 
   return (
     <div className="wrap">
-      <nav aria-label="Navigation principale">
-        <a className="brand" href="#/">
+      <nav aria-label={t.ui.navLabel}>
+        <a className="brand" href={href(lang, "home")}>
           Asma Bachir Bey
         </a>
         <div>
-          {[
-            ["", "Accueil"],
-            ["projets", "Projets"],
-            ["a-propos", "À propos"],
-            ["contact", "Contact"],
-          ].map(([to, label]) => (
+          {items.map(([to, label]) => (
             <a
               key={to}
-              href={`#/${to}`}
-              aria-current={route === to ? "page" : undefined}
+              href={href(lang, to)}
+              aria-current={page === to && !slug ? "page" : undefined}
             >
               {label}
             </a>
           ))}
+          <a
+            className="lang"
+            href={href(other, page, slug)}
+            lang={other}
+            aria-label={t.ui.otherLangLabel}
+          >
+            {t.ui.otherLangName}
+          </a>
         </div>
       </nav>
       <main>{view}</main>
