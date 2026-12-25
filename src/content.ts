@@ -158,8 +158,6 @@ export const skills: [string, string][] = [
   ],
 ];
 
-// Parcours : uniquement des faits issus du CV.
-// À CONFIRMER avec Asma avant publication : description du stage VERY NET, AIESEC, concours 2021.
 export const path: [string, string][] = [
   [
     "Aujourd’hui",
@@ -167,7 +165,7 @@ export const path: [string, string][] = [
   ],
   [
     "Mars–avril 2026",
-    "Stage de développement mobile chez VERY NET : application Flutter de diagnostic informatique.",
+    "Stage chez SARL VERY NET : contribution au développement d’un assistant IA de support informatique avec Flutter et l’API Groq (Llama 3.3), permettant aux employés d’obtenir un diagnostic guidé et des solutions aux problèmes récurrents (impression, Wi-Fi, mots de passe, Outlook).",
   ],
   [
     "En parallèle",
